@@ -30,9 +30,6 @@
   </header>
 
   <!-- SECTION 2: WHAT I DO -->
-  <!-- UPDATED: Removed duplicate "Conversion Tracking Setup" + "Google Tag Manager Troubleshooting" from 
-       Google Ads (both live under Lead Tracking, and "Setup" was inaccurate — you audit, not set up). 
-       Removed "Ad Copywriting" from Meta Ads (that skill is HVAC/Google-specific, not Meta). -->
   <section id="services" class="section">
     <div class="container">
       <h2>What I Do</h2>
@@ -96,26 +93,64 @@
   </section>
 
   <!-- SECTION 3: MY WORKS -->
+  <!-- UPDATED (Client review): Work cards now show a one-line preview under each title so a visitor 
+       knows what they're about to open before clicking. Titles/onclicks unchanged, just added preview text. -->
   <section id="work" class="section">
+    <style>
+      .work-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .work-title {
+        font-weight: 700;
+      }
+      .work-preview {
+        font-size: 0.85rem;
+        font-weight: 400;
+        opacity: 0.75;
+        line-height: 1.35;
+      }
+    </style>
     <div class="container">
       <h2>My Works</h2>
 
       <div class="works-grid">
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-hvac')">HVAC Google Search Ads</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-leadgen')">B2B Lead Generation</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-ghl')">GHL Tracking Diagnosis</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-ecom')">E-commerce Meta Ads Scaling</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-hubspot')">HubSpot Pipeline Setup</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-pmax')">Performance Max Campaign Build</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-crosstest')">Meta Ads Creative Cross-Testing</a>
-        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-retarget')">Meta Retargeting Campaign</a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-hvac')">
+          <span class="work-title">HVAC Google Search Ads</span>
+          <span class="work-preview">Built a search campaign from zero, landed 580 clicks at $1.74 avg. CPC</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-leadgen')">
+          <span class="work-title">B2B Lead Generation</span>
+          <span class="work-preview">Sourced and verified 150 qualified B2B prospects for outreach</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-ghl')">
+          <span class="work-title">GHL Tracking Diagnosis</span>
+          <span class="work-preview">Found why conversions stayed at zero while real leads kept coming in</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-ecom')">
+          <span class="work-title">E-commerce Meta Ads Scaling</span>
+          <span class="work-preview">Managed 7 live campaigns, pushed blended ROAS to 3.01x</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-hubspot')">
+          <span class="work-title">HubSpot Pipeline Setup</span>
+          <span class="work-preview">Built a deal pipeline from scratch to make outreach trackable</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-pmax')">
+          <span class="work-title">Performance Max Campaign Build</span>
+          <span class="work-preview">Built a full PMax asset group from the ground up, still in progress</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-crosstest')">
+          <span class="work-title">Meta Ads Creative Cross-Testing</span>
+          <span class="work-preview">Testing whether top-performing image and video creative travels across formats</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-retarget')">
+          <span class="work-title">Meta Retargeting Campaign</span>
+          <span class="work-preview">Built a warm-audience campaign to catch visitors who didn't convert the first time</span>
+        </a>
       </div>
       <p class="works-note">*Click a project to see how it was built.</p>
 
-      <!-- PRIVACY FIX: title changed from "TX HVAC: ..." to "HVAC Client: ..." — "TX HVAC" is the real 
-           internal campaign naming prefix visible in your actual dashboard screenshots, so using it as a 
-           literal case study label is more identifying than "an HVAC client," even though the images 
-           themselves are already blurred. Applied the same fix to case-pmax and case-crosstest below. -->
       <div class="case-study" id="case-hvac" style="display:none;">
         <h3>HVAC Client: Google Search Ads Campaign Setup <span class="result-tag">580 clicks · $1.74 avg. CPC</span></h3>
         <p>
@@ -130,8 +165,6 @@
         <h4>Keyword Research</h4>
         <img src="keyword-research.png" alt="Keyword research sample table" class="case-study-img">
         <h4>Search Ads Monitoring</h4>
-        <!-- NOTE: filename still has a space ("search ads Monitoring.png") — rename the actual file to 
-             remove the space and update this src to match, to avoid load issues on some setups -->
         <img src="search ads Monitoring.png" alt="Search Ads performance dashboard" class="case-study-img">
       </div>
 
@@ -391,11 +424,9 @@
 
   <script>
   function toggleCase(id) {
-    // Hide all case studies first
     document.querySelectorAll('.case-study').forEach(function(el) {
       if (el.id !== id) el.style.display = 'none';
     });
-    // Toggle the clicked one
     var target = document.getElementById(id);
     if (target.style.display === 'none') {
       target.style.display = 'block';
@@ -407,12 +438,6 @@
   </script>
 
   <!-- SECTION 4: STATS -->
-  <!-- UPDATED (Manager review): Replaced "9 Campaigns & Systems Built or Diagnosed" and 
-       "2+ Active Client Accounts" — these were vague stat-bar filler that didn't add proof 
-       beyond what the case studies already show. Every stat below now ties directly to a 
-       specific, verifiable case study result already documented on the page, and the labels 
-       say which account/engagement it came from, so nothing reads as stat-stacked from 
-       different contexts. -->
   <section id="stats" class="section">
     <div class="container">
       <h2>By the Numbers</h2>
@@ -450,9 +475,6 @@
   </section>
 
   <!-- SECTION 5.5: TOOLS -->
-  <!-- UPDATED (Manager review): Grouped the tool list into three tiers so the core, harder-to-learn 
-       platforms (Google Ads, Meta Ads Manager, GTM, GHL) aren't sitting flat next to generic tools 
-       (Google Sheets, Docs, Maps). Same tools as before — none removed, none added — just organized. -->
   <section id="tools" class="section">
     <style>
       .tools-subhead {
@@ -504,19 +526,18 @@
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=sheets.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Sheets</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=docs.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Docs</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=maps.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Maps</span>
-        <!-- NOTE: Excel icon still showing outdated style last time you checked — unresolved -->
         <span class="industry-tag"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Microsoft_Office_Excel_(2025%E2%80%93present).svg" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Excel</span>
       </div>
     </div>
   </section>
 
   <!-- SECTION 6: OTHER SERVICES -->
+  <!-- UPDATED (Client review): Removed "Data Entry" and "Excel Data Cleaning" — these undercut the 
+       Paid Media Specialist positioning next to CRM/tracking-specific skills. Nothing else changed. -->
   <section id="other-services" class="section">
     <div class="container">
       <h2>Other Skills</h2>
       <div class="other-grid">
-        <div class="other-tag">Data Entry</div>
-        <div class="other-tag">Excel Data Cleaning</div>
         <div class="other-tag">CRM Management (HubSpot)</div>
         <div class="other-tag">HubSpot Pipeline Setup</div>
         <div class="other-tag">GHL Setup</div>
@@ -528,12 +549,13 @@
   </section>
 
   <!-- SECTION 7: CONTACT -->
-  <!-- UPDATED: Added a placeholder "Book a Call" button — replace the "#" href with a real Calendly 
-       link once you set one up. -->
+  <!-- UPDATED (Client review): Added a line setting expectations for what happens after someone reaches 
+       out, so the CTA doesn't end on uncertainty. Book a Call button still needs a real Calendly link. -->
   <section id="contact" class="section alt-bg">
     <div class="container">
       <h2>Let's Work Together</h2>
       <p>Tired of traffic that doesn't convert? Let's fix that.</p>
+      <p class="contact-subtext">Send a message and I'll reply within 24 hours to set up a quick call and take a look at what's going on with your ads.</p>
       <div class="contact-links">
         <a href="mailto:cmantana51@gmail.com" class="btn btn-outline">Email Me</a>
         <a href="https://www.linkedin.com/in/christian-mantana-493977361" target="_blank" class="btn btn-outline">LinkedIn</a>
