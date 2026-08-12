@@ -58,6 +58,7 @@
           <ul>
             <li>Conversion Tracking Audits</li>
             <li>Google Tag Manager Troubleshooting</li>
+            <li>GA4 Setup & Diagnostics</li>
             <li>GHL Contact & Pipeline Review</li>
             <li>UTM & URL Verification</li>
             <li>Lead Form ID Verification</li>
@@ -147,6 +148,10 @@
         <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-retarget')">
           <span class="work-title">Meta Retargeting Campaign</span>
           <span class="work-preview">Built a warm-audience campaign to catch visitors who didn't convert the first time</span>
+        </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-ga4')">
+          <span class="work-title">GA4 Tracking Gap Diagnosis</span>
+          <span class="work-preview">Found GA4 was never installed on two live funnels, fixed both, verified live in Realtime</span>
         </a>
       </div>
       <p class="works-note">*Click a project to see how it was built.</p>
@@ -419,6 +424,60 @@
           for now.
         </p>
      </div>
+      <div class="case-study" id="case-ga4" style="display:none;">
+        <h3>HVAC Client: GA4 Tracking Gap Diagnosis <em>(Resolved)</em> <span class="result-tag">2 funnels, 0 to live tracking</span></h3>
+        <p>
+          The redirect bug was fixed months ago. Leads were flowing, calls were tracked, 
+          Google Ads knew what was working. I thought tracking on this account was solved. 
+          Then I opened GA4 to check something unrelated, and one line on the screen stopped me: 
+          the main website was healthy, receiving traffic like normal, but the "Landing Pages" 
+          stream, the one tied to the actual funnel people were converting on, hadn't received a 
+          single byte of data in 48 hours.
+        </p>
+        <p>
+          My first thought was that this was the old bug again, somehow back. It wasn't. The 
+          Google Ads conversion tag was still firing correctly, still counting real conversions. 
+          GA4 doesn't share plumbing with that system, or with the Meta Pixel sitting on the same 
+          page. Three separate tracking systems, one page, and only one of them had gone dark.
+        </p>
+        <p>
+          I went looking for what was actually wrong instead of assuming. Checked the stream 
+          settings, then checked the page's tracking scripts directly. The answer wasn't a broken 
+          tag or a misfired config. GA4 had simply never been installed on this funnel. Not once. 
+          There was nothing to fix, only something to add.
+        </p>
+        <p>
+          I dropped the GA4 snippet into the funnel's Head tracking code, right next to where the 
+          Meta Pixel already lived, and published it. But I'd learned not to trust a dashboard 
+          telling me something worked. I checked the actual page source and found the measurement 
+          ID sitting there, correctly formed. Then I opened GA4 Realtime, visited the page myself, 
+          and watched the numbers move. Real, live confirmation, not a status banner taking my 
+          word for it.
+        </p>
+        <p>
+          That habit of checking twice is what caught the second bug. This account runs two 
+          separate funnels under the hood, one built for Meta traffic, one for Google, each with 
+          its own independent tracking code that nothing else shares. I'd only fixed one of them. 
+          The Google funnel was sitting exactly where the Meta funnel had been an hour earlier, 
+          silent, with zero GA4 code anywhere on the page.
+        </p>
+        <p>
+          Same fix, same verification. Snippet added, page source checked, Realtime watched live. 
+          This time I didn't stop at one page view. I pulled up the Realtime pages report and 
+          watched both funnels show up by name at the same time, active users and page views 
+          ticking in for each one, side by side, finally both actually being seen.
+        </p>
+        <p>
+          One more thing turned up along the way, on the same funnel. The Lead event on the 
+          thank-you page was firing every time someone reloaded it, quietly inflating the lead 
+          count with duplicates that were never real leads at all. I gated it behind a 
+          session check so it only fires once per visit, no matter how many times the page reloads.
+        </p>
+        <h4>Before: main site tracking healthy, Landing Pages stream receiving nothing</h4>
+        <img src="before-ga4-diagnosis.png" alt="GA4 Data Streams showing the Landing Pages stream with no data received" class="case-study-img">
+        <h4>After: both funnel pages confirmed live in GA4 Realtime, tracked by name</h4>
+        <img src="ga4-realtime-pages.png" alt="GA4 Realtime pages report showing both funnel pages receiving live traffic" class="case-study-img">
+      </div>
     </div>
   </section>
 
@@ -508,6 +567,7 @@
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=ads.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Ads</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=business.facebook.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Meta Ads Manager</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=tagmanager.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Tag Manager</span>
+        <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=analytics.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Analytics 4 (GA4)</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=gohighlevel.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">GoHighLevel (GHL)</span>
         <span class="industry-tag"><img src="https://www.google.com/s2/favicons?domain=ads.google.com&sz=32" alt="" style="width:16px; vertical-align:middle; margin-right:6px; border-radius:3px;">Google Keyword Planner</span>
       </div>
