@@ -153,6 +153,10 @@
           <span class="work-title">GA4 Tracking Gap Diagnosis</span>
           <span class="work-preview">Found GA4 was never installed on two live funnels, fixed both, verified live in Realtime</span>
         </a>
+        <a href="javascript:void(0)" class="work-card" onclick="toggleCase('case-learning')">
+          <span class="work-title">Scaling Budget Without Breaking Learning Phase</span>
+          <span class="work-preview">Scaled two Learning Limited ad sets up to 103%, ROAS held stable throughout</span>
+        </a>
       </div>
       <p class="works-note">*Click a project to see how it was built.</p>
 
@@ -477,6 +481,80 @@
         <img src="before-ga4-diagnosis.png" alt="GA4 Data Streams showing the Landing Pages stream with no data received" class="case-study-img">
         <h4>After: both funnel pages confirmed live in GA4 Realtime, tracked by name</h4>
         <img src="ga4-realtime-pages.png" alt="GA4 Realtime pages report showing both funnel pages receiving live traffic" class="case-study-img">
+      </div>
+      <div class="case-study" id="case-learning" style="display:none;">
+        <h3>E-commerce Client: Scaling Budget Without Breaking Learning Phase <em>(Resolved)</em> <span class="result-tag">+67% and +103% budget, ROAS held stable</span></h3>
+        <p>
+          Two ad sets on this account were doing everything right and still stuck. Both were 
+          proven performers, ROAS sitting above 4x, real purchases coming in every day. And both 
+          were flagged "Learning limited," Meta's way of saying an ad set is unlikely to ever 
+          fully learn at its current pace. Good ads, real results, and an algorithm that couldn't 
+          finish figuring them out.
+        </p>
+        <p>
+          The easy move would've been to just raise the budget and hope. Budget increases are 
+          also one of the fastest ways to accidentally reset an ad set's learning phase entirely, 
+          throwing away everything it had already learned and starting the clock over from zero. 
+          Guessing wasn't good enough here. Two ad sets with 4x ROAS aren't something you gamble 
+          with.
+        </p>
+ 
+        <h4>Step 1: Reading What Meta Was Actually Telling Me</h4>
+        <p>
+          Before touching anything, I opened each ad set's delivery panel and let Meta tell me 
+          what it actually needed, instead of guessing myself. The first ad set was sitting at 
+          34 out of the 50 purchases it needed to exit learning, close, but not there. Meta laid 
+          out exactly what a fix would look like: raise the daily budget from $40 to at least 
+          $67, and it estimated the ad set would clear the remaining purchases and exit learning 
+          in as little as five days. Right below that recommendation was the one line that 
+          mattered most before I'd touch anything: <strong>Will not restart learning phase.</strong>
+        </p>
+        <img src="learning-limited-before.png" alt="Ad sets showing Learning limited status at original daily budgets" class="case-study-img">
+ 
+        <h4>Step 2: Checking Before Every Single Change, Not Just the First</h4>
+        <p>
+          That confirmation is what made the difference between a calculated move and a risky 
+          one, and I wasn't going to trust it once and then stop checking. Every time I touched 
+          either ad set, I opened the same delivery panel first and waited for that same 
+          reassurance before publishing anything.
+        </p>
+        <img src="learning-limited-methodology.png" alt="Meta delivery panel confirming a budget increase will not restart the learning phase" class="case-study-img">
+ 
+        <h4>Step 3: Moving in Steps Instead of One Leap</h4>
+        <p>
+          The first ad set went from $40 to $67 in a single confirmed increase, a 67% jump, 
+          verified safe before it went live. The second ad set needed more room to grow, so I 
+          moved it in stages instead: $30, then $36, then $43, then $51, then $61, four separate 
+          increases, each one checked and confirmed the same way before publishing the next. By 
+          the end, that ad set's budget had grown by 103% from where it started, without ever 
+          resetting.
+        </p>
+ 
+        <h4>Step 4: Watching the One Number That Actually Mattered</h4>
+        <p>
+          Through every step, on both ad sets, I watched ROAS. Not cost per result, not spend 
+          pacing, ROAS, since that was the actual thing that could quietly tell me if scaling 
+          was hurting performance even while everything else looked fine. On a fixed date range, 
+          it held at 4.01x and 4.13x, the same numbers the account had before scaling, just with 
+          more room to run.
+        </p>
+        <img src="learning-limited-after-confirmed.png" alt="Ad sets showing confirmed stable ROAS on a fixed date range after budget increases" class="case-study-img">
+        <p>
+          One thing worth being straight about: checking this on a rolling "last 30 days" view 
+          briefly showed lower numbers, closer to 3.55x and 3.99x. That wasn't a real dip. Meta 
+          takes a few days to fully attribute a purchase back to the ad that drove it, so the 
+          most recent days in any rolling window always look artificially soft until that 
+          attribution catches up. On a fixed range that gave the data time to settle, the true 
+          numbers held exactly where they'd been. Knowing which number to trust, and why, mattered 
+          as much as the scaling itself.
+        </p>
+        <p>
+          Zoomed out to the full campaign these two ad sets belong to, the picture holds there 
+          too. Across the period spanning the scale-up, the campaign generated 116 purchases at 
+          a $21.03 cost per purchase, with a blended ROAS of 3.53x, real performance at the 
+          account level, not just two ad sets in isolation.
+        </p>
+        <img src="learning-limited-campaign-total.png" alt="Full campaign totals showing 116 purchases and 3.53x blended ROAS across the scale-up period" class="case-study-img">
       </div>
     </div>
   </section>
