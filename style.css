@@ -351,3 +351,29 @@ footer {
 .works-grid-secondary {
   margin-top: 30px;
 }
+
+/* Hero highlights, matching the LinkedIn banner */
+.hl-gold { color: #f2b84b; }
+.hl-teal { color: #4fd1c5; }
+.hero-text .main-hook { line-height: 1.25; }
+
+@media (max-width: 600px) {
+  .hero { padding: 50px 10px; }
+  .hero-text .intro-line { font-size: 1.8rem; }
+  .hero-text .main-hook { font-size: 2rem; text-align: center; }
+  .hero-text .subtext { font-size: 1.1rem; text-align: center; }
+}
+
+/* Case study spacing, result tag, captions and tables */
+.case-study h4 { margin-top: 28px; margin-bottom: 8px; color: #0a1f44; }
+.result-tag { display: inline-block; background: #e6f8f6; color: #0a1f44; font-size: 0.8rem; padding: 3px 12px; border-radius: 20px; margin-left: 6px; }
+.case-study .img-caption { margin-top: 16px; font-size: 0.85rem; color: #666; }
+.case-study-img + p, a + p { margin-top: 18px; }
+.case-table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 0.95rem; }
+.case-table th { background: #0a1f44; color: #fff; text-align: left; }
+.case-table th, .case-table td { padding: 8px 10px; border-bottom: 1px solid #dde4ec; }
+@media (max-width: 600px) {
+  .case-study { padding: 20px 14px; }
+  .case-table { font-size: 0.72rem; }
+  .case-table th, .case-table td { padding: 6px 4px; }
+}
