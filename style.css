@@ -380,3 +380,12 @@ footer {
 
 .case-list { margin: 0 0 16px 20px; color: #333; }
 .case-list li { margin-bottom: 6px; }
+
+/* My Works categories */
+.work-category { text-align: center; color: #0a1f44; font-size: 1.25rem; margin: 44px 0 20px; }
+.work-category::after { content: ''; display: block; width: 36px; height: 3px; background: #4fd1c5; margin: 8px auto 0; border-radius: 2px; }
+h2 + .work-category { margin-top: 0; }
+.works-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.works-grid .work-card { flex: 0 0 225px; }
+.works-note { margin-bottom: 24px; }
+@media (max-width: 600px) { .works-grid .work-card { flex: 1 1 100%; } }
