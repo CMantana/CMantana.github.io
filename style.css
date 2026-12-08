@@ -389,3 +389,8 @@ h2 + .work-category { margin-top: 0; }
 .works-grid .work-card { flex: 0 0 225px; }
 .works-note { margin-bottom: 24px; }
 @media (max-width: 600px) { .works-grid .work-card { flex: 1 1 100%; } }
+
+/* Post gallery */
+.post-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.post-grid img { width: 100%; display: block; border-radius: 6px; }
+@media (max-width: 600px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
