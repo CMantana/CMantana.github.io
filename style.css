@@ -377,3 +377,6 @@ footer {
   .case-table { font-size: 0.72rem; }
   .case-table th, .case-table td { padding: 6px 4px; }
 }
+
+.case-list { margin: 0 0 16px 20px; color: #333; }
+.case-list li { margin-bottom: 6px; }
